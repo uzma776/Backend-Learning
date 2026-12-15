@@ -1,0 +1,5 @@
+workspace:
+  id: 431b34b9-003b-4ca7-83b3-7a38cfb741e3
+cloudResources:
+  collections:
+    ../postman/collections/ecommperce product api: 57434646-cf01673e-5311-4eec-88ef-3326b3861c7a

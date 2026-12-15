@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt"
+import jwt from "jsonwebtoken"
 const userSchema = new mongoose.Schema({
     name:{
         type: String,
@@ -34,7 +35,7 @@ const userSchema = new mongoose.Schema({
 })
 userSchema.pre("save", async function(){
     //if password not changed then return from here no need to go below
-    if(!this.isModifid(this.password)){
+    if(!this.isModified(this.password)){
         return
     }
     //if password changes below line will work
@@ -43,7 +44,12 @@ userSchema.pre("save", async function(){
 })
 userSchema.methods.comparePassword = async function (enteredPassword) {
    return await bcrypt.compare(enteredPassword,this.password)
+   user
 
+    
+}
+userSchema.methods.getJWT = function(){
+    return jwt.sign({id : this._id}, process.env.JWT_SECERT,{expiresIn : "7d"})
     
 }
 const User  = mongoose.model("User", userSchema)

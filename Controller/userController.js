@@ -3,6 +3,7 @@
 import mongoose from "mongoose";
 import User from "../models/userModel.js";
 import { response } from "express";
+import { SendToken } from "../utils/jwtToken.js";
 export const registerUser = async (req, res) => {
   try {
     const { name, email, password, role, profile } = req.body;
@@ -25,15 +26,16 @@ export const registerUser = async (req, res) => {
         message: "user not created",
       });
     }
-    return res.status(200).json({
-      success: true,
-      message: "user created",
-      user,
-    });
+    // return res.status(200).json({
+    //   success: true,
+    //   message: "user created",
+    //   user,
+    // });
+    SendToken(user,200,res)
   } catch (error) {
     return res.status(500).json({
       success: false,
-      error,
+      error:error.message
     });
   }
 };
@@ -54,7 +56,7 @@ export const loginUser = async (req, res) => {
         message: "user not found",
       });
     }
-    const isPasswordMatched = User.comparePassword(password)
+    const isPasswordMatched = user.comparePassword(password)
 
     if (!isPasswordMatched) {
       return res.status(401).json({
@@ -63,15 +65,16 @@ export const loginUser = async (req, res) => {
       });
     }
 
-    return res.status(200).json({
-      success: true,
-      message: "logged in",
-      user,
-    });
+    // return res.status(200).json({
+    //   success: true,
+    //   message: "logged in",
+    //   user,
+    // });
+    SendToken(user,200,res)
   } catch (error) {
     return res.status(500).json({
       success: false,
-      error,
+      error: error.message
     });
   }
 };
