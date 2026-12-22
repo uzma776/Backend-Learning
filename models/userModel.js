@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
+import crypto from "crypto"
 const userSchema = new mongoose.Schema({
     name:{
         type: String,
@@ -28,7 +29,9 @@ const userSchema = new mongoose.Schema({
     profile:{
         type: String,
         required: true
-    }
+    },
+    resetPasswordToken : String,
+    resetPasswordExpire : Date
 
 },{
     timestamps: true
@@ -51,6 +54,12 @@ userSchema.methods.comparePassword = async function (enteredPassword) {
 userSchema.methods.getJWT = function(){
     return jwt.sign({id : this._id}, process.env.JWT_SECERT,{expiresIn : "7d"})
     
+}
+userSchema.methods.resetPassword = function(){
+    const resetToken = crypto.randomBytes(20).toString("hex")
+    this.resetPasswordToken = crypto.createHash("sha256").update(resetToken).digest("hex")
+    this.resetPasswordExpire = Date.now()+ 30*60*1000
+    return resetToken
 }
 const User  = mongoose.model("User", userSchema)
 export default User

@@ -1,5 +1,5 @@
 import express from 'express'
-import { deleteUser, getAllUsers, loginUser, registerUser, updateProfile, userProfile } from "../Controller/userController.js";
+import { deleteUser, getAllUsers, loginUser, registerUser, resetPasswordRequest, updateProfile, userProfile } from "../Controller/userController.js";
 import { isAuthenticatedUser,isAdmin } from '../utils/userAuth.js';
 const userRouter = express.Router()
 
@@ -9,4 +9,5 @@ userRouter.get("/user-profile/:id",isAuthenticatedUser, userProfile)
 userRouter.get("/get-all-users/",isAuthenticatedUser,isAdmin("admin"),getAllUsers)
 userRouter.patch("/update-profile/:id",isAuthenticatedUser,updateProfile)
 userRouter.delete("/delete-user/:id",isAuthenticatedUser,isAdmin("admin"),deleteUser)
+userRouter.post("/reset-password-request", resetPasswordRequest)
 export default userRouter
